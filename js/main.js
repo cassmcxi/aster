@@ -1580,12 +1580,7 @@ function richEditor(n) {
       label,
     );
   const bold = B("B", "Bold", () => cmd("bold"), "font-weight:700"),
-    ital = B(
-      "I",
-      "Italic",
-      () => cmd("italic"),
-      "font-style:italic;font-family:var(--f-display);font-size:16px",
-    ),
+    ital = B("I", "Italic", () => cmd("italic"), "font-style:italic"),
     und = B(
       "U",
       "Underline",
@@ -1608,20 +1603,15 @@ function richEditor(n) {
             ? "div"
             : "h3",
         ),
-      "font-family:var(--f-display);font-size:15px",
+      "font-weight:600",
     ),
-    quote = B(
-      "Quote",
-      "Quote",
-      () =>
-        cmd(
-          "formatBlock",
-          document.queryCommandValue("formatBlock").toLowerCase() ===
-            "blockquote"
-            ? "div"
-            : "blockquote",
-        ),
-      "font-family:var(--f-display);font-style:italic;font-size:15px",
+    quote = B("Quote", "Quote", () =>
+      cmd(
+        "formatBlock",
+        document.queryCommandValue("formatBlock").toLowerCase() === "blockquote"
+          ? "div"
+          : "blockquote",
+      ),
     );
   const ul = B("•  List", "Bulleted list", () => cmd("insertUnorderedList")),
     ol = B("1.  List", "Numbered list", () => cmd("insertOrderedList")),
@@ -2626,7 +2616,7 @@ function initConstellation() {
   buildLegend();
   if (!S.nodes.size) {
     $("#ghint").innerHTML =
-      '<div class="serif it" style="font-size:30px;color:var(--ink)">An empty sky</div><div class="mono" style="margin-top:8px">Double click anywhere, or type below, to place your first thought.</div>';
+      '<div class="display" style="font-size:30px;color:var(--ink)">An empty sky</div><div class="mono" style="margin-top:8px">Double click anywhere, or type below, to place your first thought.</div>';
   }
 }
 
