@@ -26,14 +26,14 @@ const Store = {
   pending: 0,
   async init() {
     const cfg = window.ASTER_CONFIG || {};
-    if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) {
-      throw new Error("Add your Supabase URL and anon key to config.js");
+    if (!cfg.supabaseUrl || !cfg.supabaseKey || !window.supabase) {
+      throw new Error("Add your Supabase URL and publishable key to config.js");
     }
     const url = String(cfg.supabaseUrl)
       .trim()
       .replace(/\/(rest|auth|storage)\/v1\/?.*$/, "")
       .replace(/\/+$/, "");
-    this.sb = window.supabase.createClient(url, cfg.supabaseAnonKey, {
+    this.sb = window.supabase.createClient(url, cfg.supabaseKey, {
       auth: {
         persistSession: true,
         autoRefreshToken: true,
