@@ -272,8 +272,7 @@ const TYPES = [
   ["idea", "Idea"],
   ["plan", "Plan"],
   ["task", "Task"],
-  ["brand", "Brand"],
-  ["client", "Client"],
+  ["topic", "Topic"],
   ["resource", "Resource"],
   ["question", "Question"],
   ["note", "Notes"],
@@ -524,7 +523,7 @@ const G = {
   },
   radius(n, d) {
     return (
-      (n.type === "brand" ? 4.6 : 2.4) +
+      (n.type === "topic" ? 4.6 : 2.4) +
       Math.min(4.2, Math.sqrt(d[n.id] || 0) * 1.15)
     );
   },
@@ -662,22 +661,13 @@ const G = {
         c.rect(x - k, y - k, k * 2, k * 2);
         done ? c.fill() : c.stroke();
         break;
-      case "brand":
+      case "topic":
         c.beginPath();
         c.arc(x, y, r * 0.58, 0, 7);
         c.stroke();
         c.beginPath();
         c.arc(x, y, r * 0.2, 0, 7);
         c.fill();
-        break;
-      case "client":
-        c.beginPath();
-        c.arc(x, y, k * 1.1, Math.PI / 2, Math.PI * 1.5);
-        c.closePath();
-        c.fill();
-        c.beginPath();
-        c.arc(x, y, k * 1.1, 0, 7);
-        c.stroke();
         break;
       case "resource":
         c.beginPath();
@@ -727,13 +717,6 @@ const G = {
     c.beginPath();
     c.arc(x, y, r, 0, 7);
     c.fill();
-    if (type === "client") {
-      c.lineWidth = 0.6;
-      c.beginPath();
-      c.moveTo(x - r - 3, y);
-      c.lineTo(x + r + 3, y);
-      c.stroke();
-    }
     if (type === "resource") {
       c.lineWidth = 0.6;
       c.beginPath();
